@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Image Gallery with Lightbox</title>
+
   <link rel="stylesheet" href="reset.css">
   <link rel="stylesheet" href="lightbox.css">
+
   <!-- Link to the JavaScript file -->
-  
+  <script src="lightbox.js" defer></script>
 </head>
+
 <body>
 
   <div class="wrapper">
@@ -19,15 +22,20 @@
     </header>
 
     <main>
-      <!--
-        GALLERY SECTION
-        This section contains the thumbnail images.
-        Each image has the class "thumbnail" so JavaScript can find it.
-      -->
-      
+      <section class="gallery-section">
         <h2>Photo Gallery</h2>
 
-        
+        <div class="gallery">
+          <!-- FIX: separated images properly -->
+          <img src="images/smpte.jpg" alt="SMPTE color bars" class="thumbnail">
+
+          <!-- FIX: this was incorrectly merged into previous img -->
+          <img src="images/indian.jpg" alt="Native American test pattern" class="thumbnail">
+
+          <!-- FIX: class name must match CSS (lowercase) -->
+          <img src="images/bbc.jpg" alt="BBC test card F" class="thumbnail">
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -36,32 +44,15 @@
 
   </div>
 
-  <!--
-    LIGHTBOX
-    This is hidden when the page first loads.
-    JavaScript will make it appear when a thumbnail is clicked.
-  -->
+  <!-- LIGHTBOX -->
   <section id="lightbox" class="lightbox">
+    <div class="lightbox-content">
 
-    <!--
-      This inner box holds the larger image and the close button.
-      It keeps the content centered inside the dark overlay.
-    -->
-    
+      <button id="close-btn" class="close-btn">&times;</button>
 
-      <!--
-        Close button.
-        Students can click this to hide the lightbox.
-      -->
-      
+      <img id="lightbox-img" src="" alt="">
 
-      <!--
-        This image will change when a thumbnail is clicked.
-        JavaScript replaces the src and alt attributes.
-      -->
-      
-
-    
+    </div>
   </section>
 
 </body>
